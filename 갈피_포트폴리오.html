@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>갈피 · AI 에이전트와 함께 만든 독서 소셜 앱</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E7EEF4;
+    color: #303840;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 16mm 14mm 16mm;
+    background: #F5F8FC;
+  }
+
+  h1, h2, .serif { font-family: 'Noto Serif KR', serif; }
+
+  /* ── HEADER ── */
+  .header {
+    padding-bottom: 14px;
+    border-bottom: 2px solid #1C2D3C;
+    margin-bottom: 18px;
+  }
+  .header .label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A86B52;
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1C2D3C;
+    letter-spacing: -0.3px;
+    margin-bottom: 5px;
+  }
+  .header h1 span { color: #A86B52; }
+  .header .subtitle {
+    font-size: 11.5px;
+    color: #6A7480;
+    margin-bottom: 10px;
+    font-family: 'Noto Serif KR', serif;
+    font-style: italic;
+  }
+  .badge-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .award-badge {
+    background: #A86B52;
+    color: #fff;
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .tag {
+    background: #EAF2F8;
+    color: #24506B;
+    border: 1px solid #D4E4EE;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .tag.dark {
+    background: #1C2D3C;
+    color: #E8F2F8;
+    border-color: #1C2D3C;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 16px; }
+  .section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A86B52;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #D4E4EE;
+  }
+
+  /* ── SCREEN STRIP ── */
+  .screens-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .screen-shot {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #D4E4EE;
+    background: #fff;
+  }
+  .screen-shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .screen-caption {
+    text-align: center;
+    font-size: 9.5px;
+    color: #94A8B4;
+    margin-top: 4px;
+    font-family: 'Noto Serif KR', serif;
+    font-style: italic;
+  }
+
+  /* ── OVERVIEW ── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 10px;
+  }
+  .info-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #E4ECF2;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .info-table td:first-child {
+    font-weight: 700;
+    color: #A86B52;
+    white-space: nowrap;
+    width: 80px;
+  }
+  .info-table td:last-child { color: #2F3C34; }
+  .info-table tr:last-child td { border-bottom: none; }
+
+  .highlight-box {
+    background: #EFF4F8;
+    border-left: 3px solid #1C2D3C;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    color: #303840;
+    line-height: 1.8;
+    margin-top: 10px;
+  }
+  .highlight-box strong { color: #A86B52; }
+
+  /* ── PROCESS STEPS ── */
+  .process-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    position: relative;
+  }
+  .step-card {
+    background: #fff;
+    border: 1px solid #D4E4EE;
+    border-radius: 10px;
+    padding: 10px 11px;
+    position: relative;
+  }
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #1C2D3C;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .step-card.active .step-num { background: #A86B52; }
+  .step-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1C2D3C;
+    margin-bottom: 2px;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .step-sub {
+    font-size: 9.5px;
+    color: #A86B52;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .step-card ul { list-style: none; padding: 0; }
+  .step-card ul li {
+    font-size: 10px;
+    color: #4A5A4F;
+    padding: 1.5px 0 1.5px 9px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .step-card ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: #94A8B4;
+    font-size: 12px;
+    top: 0;
+  }
+  .step-arrow {
+    position: absolute;
+    top: 10px;
+    right: -9px;
+    color: #B4C8D4;
+    font-size: 13px;
+    z-index: 2;
+  }
+
+  /* ── WORKFLOW QUOTE / GRID ── */
+  .quote-box {
+    background: #1C2D3C;
+    border-left: 3px solid #A86B52;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-style: italic;
+    color: #E8F2F8;
+    margin-bottom: 10px;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .improve-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .improve-card {
+    border: 1px solid #D4E4EE;
+    border-radius: 8px;
+    padding: 9px 11px;
+    background: #fff;
+  }
+  .improve-card .ic-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #A86B52;
+    margin-bottom: 3px;
+  }
+  .improve-card .ic-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1C2D3C;
+    margin-bottom: 5px;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .improve-card ul { list-style: none; padding: 0; }
+  .improve-card ul li {
+    font-size: 10px;
+    color: #4A5A4F;
+    padding: 1.5px 0 1.5px 11px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .improve-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #A86B52;
+    font-size: 9px;
+    top: 3px;
+  }
+
+  /* ── FEATURE GRID ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .feature-card {
+    border: 1px solid #D4E4EE;
+    border-radius: 8px;
+    padding: 9px 11px;
+    background: #fff;
+  }
+  .feature-card .fc-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #A86B52;
+    margin-bottom: 3px;
+  }
+  .feature-card .fc-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1C2D3C;
+    margin-bottom: 5px;
+    line-height: 1.4;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .feature-card ul { list-style: none; padding: 0; }
+  .feature-card ul li {
+    font-size: 10px;
+    color: #4A5A4F;
+    padding: 1.5px 0 1.5px 9px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .feature-card ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: #94A8B4;
+    font-size: 12px;
+    top: 0;
+  }
+
+  /* ── STACK LIST ── */
+  .stack-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .env-list { list-style: none; padding: 0; }
+  .env-list li {
+    font-size: 11px;
+    color: #2F3C34;
+    padding: 4px 0 4px 12px;
+    border-bottom: 1px solid #E4ECF2;
+    position: relative;
+  }
+  .env-list li:last-child { border-bottom: none; }
+  .env-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #A86B52;
+    font-size: 10px;
+  }
+  .env-list li strong { color: #1C2D3C; }
+
+  /* ── KEY TAKEAWAYS ── */
+  .key-box {
+    background: #1C2D3C;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #fff;
+  }
+  .key-box .kb-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #A86B52;
+    margin-bottom: 8px;
+  }
+  .key-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .key-item .ki-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #E9F2EA;
+    margin-bottom: 4px;
+    font-family: 'Noto Serif KR', serif;
+  }
+  .key-item .ki-desc {
+    font-size: 10px;
+    color: #B9CBD8;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #D4E4EE;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #94A8B4;
+  }
+  .stack-pills { display: flex; gap: 5px; }
+  .pill {
+    background: #1C2D3C;
+    color: #fff;
+    border-radius: 3px;
+    padding: 1px 7px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  /* ── PAGE BREAK CONTROL ── */
+  .section-title { break-after: avoid; page-break-after: avoid; }
+  .section { break-inside: avoid; page-break-inside: avoid; }
+  .step-card, .feature-card, .improve-card { break-inside: avoid; page-break-inside: avoid; }
+  .process-row, .feature-grid, .improve-grid { break-inside: avoid; page-break-inside: avoid; }
+  .key-box, .quote-box, .highlight-box { break-inside: avoid; page-break-inside: avoid; }
+  .screens-row, .stack-cols { break-inside: avoid; page-break-inside: avoid; }
+  .info-table tr { break-inside: avoid; page-break-inside: avoid; }
+
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; background: #fff; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div class="label">Solo Project Portfolio · AI 에이전트 협업 개발</div>
+    <h1>갈피 — 문장을 기록하고 나누는 <span>독서 소셜 앱</span></h1>
+    <div class="subtitle">기획도, 디자인도, 앱 개발도 해본 적 없는 상태에서 — AI 에이전트를 활용해 아이디어부터 Google Play 정식 출시까지 혼자 완주한 프로젝트</div>
+    <div class="badge-row">
+      <span class="award-badge">🚀 Google Play 출시</span>
+      <span class="tag dark">기획 · 디자인 · 개발 1인 담당</span>
+      <span class="tag">Flutter</span>
+      <span class="tag">Firebase</span>
+      <span class="tag">Google ML Kit OCR</span>
+      <span class="tag">Kakao SDK</span>
+      <span class="tag">Claude Code</span>
+      <span class="tag">gstack · superpowers</span>
+    </div>
+  </div>
+
+  <!-- ══ 스크린샷 ══ -->
+  <div class="section">
+    <div class="screens-row">
+      <div class="screen-shot"><img src="images/galpi/galpi_screen_001.jpeg" alt="내 책갈피 화면"></div>
+      <div class="screen-shot"><img src="images/galpi/galpi_screen_004.jpeg" alt="광장 피드 화면"></div>
+      <div class="screen-shot"><img src="images/galpi/galpi_screen_005.jpeg" alt="문장 공유 카드"></div>
+    </div>
+    <div class="screen-caption">내 책갈피 · 광장(공유 피드) · 문장 공유 카드 — 실제 출시 앱 화면</div>
+  </div>
+
+  <!-- ══ 프로젝트 개요 ══ -->
+  <div class="section">
+    <div class="section-title">프로젝트 개요</div>
+    <table class="info-table">
+      <tr>
+        <td>프로젝트명</td>
+        <td>갈피 (Galpi) — 책 페이지를 촬영해 문장을 추출·저장하고 공유하는 독서 소셜 앱</td>
+      </tr>
+      <tr>
+        <td>배경</td>
+        <td>기획·디자인·앱 개발 경험 전무. 개인 아이디어에서 출발해 AI 에이전트와의 협업만으로 전 과정을 진행</td>
+      </tr>
+      <tr>
+        <td>기간</td>
+        <td>2026.05 ~ 2026.07 (기획 → 디자인 → 개발 → Google Play 출시)</td>
+      </tr>
+      <tr>
+        <td>담당 역할</td>
+        <td>기획, 디자인 시스템 설계, Flutter 앱 개발, Firebase 백엔드 구축, 배포까지 전 과정 단독 수행</td>
+      </tr>
+      <tr>
+        <td>플랫폼</td>
+        <td>Android (Google Play 정식 출시) · 패키지명 com.galpi.app</td>
+      </tr>
+      <tr>
+        <td>협업 도구</td>
+        <td>Claude Code (기획·설계·구현), gstack / superpowers 워크플로우, Firebase MCP</td>
+      </tr>
+    </table>
+
+    <div class="highlight-box">
+      기획서 한 장 써본 적 없고, 디자인 툴을 다뤄본 적도, Flutter로 앱을 만들어본 적도 없었습니다.
+      "갈피"는 그 상태에서 <strong>AI 에이전트를 팀원처럼 활용</strong>해 만든 프로젝트입니다.
+      요구사항 정의부터 컬러·타이포그래피 단위의 디자인 시스템 설계, OCR 좌표 변환 같은 까다로운 구현,
+      Firebase 인프라 배포와 Android 빌드/서명, 그리고 <strong>Google Play 정식 출시</strong>까지 —
+      전 과정을 에이전트와의 반복적인 대화와 검증으로 완성했습니다.
+    </div>
+  </div>
+
+  <!-- ══ 기획→배포 전 과정 ══ -->
+  <div class="section">
+    <div class="section-title">기획부터 출시까지, 처음 해보는 4단계를 에이전트와 완주</div>
+    <div class="process-row">
+      <div class="step-card active">
+        <div class="step-num">1</div>
+        <div class="step-title">기획</div>
+        <div class="step-sub">경험 0 → 요구사항 정의</div>
+        <ul>
+          <li>"문장 수집가" 핵심 기능 3가지 정의</li>
+          <li>OCR 추출 · 도서 매핑 · 공유 피드 구조화</li>
+          <li>화면·데이터 모델을 명세 문서로 정리</li>
+        </ul>
+        <div class="step-arrow">›</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">디자인</div>
+        <div class="step-sub">경험 0 → 디자인 시스템</div>
+        <ul>
+          <li>컬러 팔레트 14종, 타이포 스케일 직접 정의</li>
+          <li>컴포넌트 단위 스펙 문서(DESIGN.md) 작성</li>
+          <li>HTML 목업으로 톤앤매너 사전 검증</li>
+        </ul>
+        <div class="step-arrow">›</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">개발</div>
+        <div class="step-sub">경험 0 → Flutter 풀스택 구현</div>
+        <ul>
+          <li>Flutter + Firebase로 화면 5종 전체 구현</li>
+          <li>OCR 영역 선택 좌표 변환 로직 등 구현</li>
+          <li>Hive 로컬 캐시 + Firestore 동기화</li>
+        </ul>
+        <div class="step-arrow">›</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">배포</div>
+        <div class="step-sub">경험 0 → Google Play 출시</div>
+        <ul>
+          <li>Firestore 규칙/인덱스, Functions 배포</li>
+          <li>Android 서명·빌드, 버전 관리 자동화</li>
+          <li>Google Play 정식 출시 완료</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ AI 에이전트 워크플로우 ══ -->
+  <div class="section">
+    <div class="section-title">AI 에이전트 워크플로우 — 혼자가 아니라 "에이전트 팀"과 함께</div>
+    <div class="quote-box">"기획자도, 디자이너도, 개발자도 없었지만 — 그 역할을 나눠 맡을 에이전트 워크플로우는 있었다."</div>
+    <div class="improve-grid">
+      <div class="improve-card">
+        <div class="ic-label">Spec-Driven</div>
+        <div class="ic-title">살아있는 명세서로 협업</div>
+        <ul>
+          <li>CLAUDE.md · DESIGN.md에 화면 구조, 데이터 모델, 컬러·타이포까지 명문화</li>
+          <li>에이전트가 매번 이 문서를 참조해 화면 간 일관성을 스스로 유지하도록 구성</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">gstack · superpowers</div>
+        <div class="ic-title">기획~구현 스킬 워크플로우</div>
+        <ul>
+          <li>superpowers 스킬로 브레인스토밍 → 계획 수립 → TDD 구현 순서를 체계화</li>
+          <li>gstack 스킬로 디자인 리뷰·QA를 개발 사이클 안에 내재화</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">Custom Skill</div>
+        <div class="ic-title">직접 만든 Claude Code 스킬</div>
+        <ul>
+          <li><code>build-internal-test</code> 스킬 자체 제작 — versionCode 자동 +1 후 내부 테스트 AAB 원클릭 빌드</li>
+          <li>반복 배포 작업을 에이전트가 안전하게 대신 수행하도록 규칙화</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">MCP Infra</div>
+        <div class="ic-title">Firebase MCP로 직접 인프라 조작</div>
+        <ul>
+          <li>Firebase MCP 서버 연결로 Firestore 규칙·인덱스·Functions를 에이전트가 직접 배포</li>
+          <li>커밋 히스토리에 <em>Co-Authored-By: Claude</em>로 협업 과정이 그대로 기록됨</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 핵심 기능 ══ -->
+  <div class="section">
+    <div class="section-title">핵심 기능</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="fc-num">Feature 01</div>
+        <div class="fc-title">OCR 문장 추출</div>
+        <ul>
+          <li>카메라 촬영 → 드래그로 원하는 영역만 선택</li>
+          <li>BoxFit.contain 기준 화면↔이미지 좌표 역산 크롭</li>
+          <li>Google ML Kit 한국어 OCR → 문장 드래그 선택해 가져오기</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-num">Feature 02</div>
+        <div class="fc-title">도서 검색 연동</div>
+        <ul>
+          <li>카카오 책 검색 API를 Firebase Functions로 프록시</li>
+          <li>책 제목·저자·표지 자동 매핑</li>
+          <li>API 키는 Secret Manager로 서버에서만 관리</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-num">Feature 03</div>
+        <div class="fc-title">광장 — 공유 피드</div>
+        <ul>
+          <li>Firestore 커서 기반 무한 스크롤 (20개 단위)</li>
+          <li>좋아요 낙관적 업데이트 + 실패 시 롤백</li>
+          <li>내 책갈피 ↔ 공개/비공개 토글 자유 전환</li>
+        </ul>
+      </div>
+      <div class="feature-card">
+        <div class="fc-num">Feature 04</div>
+        <div class="fc-title">문장 공유 카드</div>
+        <ul>
+          <li>저장한 문장을 브랜드 마스코트가 담긴 카드 이미지로 렌더링</li>
+          <li>RepaintBoundary 캡처 후 SNS로 바로 공유</li>
+          <li>카카오 소셜 로그인 기반 커스텀 토큰 인증 연동</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 기술 스택 ══ -->
+  <div class="section">
+    <div class="section-title">기술 스택</div>
+    <div class="stack-cols">
+      <div>
+        <ul class="env-list">
+          <li><strong>Frontend</strong> — Flutter (Dart), Provider</li>
+          <li><strong>OCR</strong> — Google ML Kit Text Recognition (한국어)</li>
+          <li><strong>로컬 캐시</strong> — Hive</li>
+          <li><strong>인증</strong> — Kakao SDK, Firebase Auth (Custom Token)</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="env-list">
+          <li><strong>Backend</strong> — Firebase Cloud Functions v2 (TypeScript)</li>
+          <li><strong>Database</strong> — Firestore (asia-northeast3)</li>
+          <li><strong>외부 연동</strong> — Kakao 로그인 / 책 검색 API</li>
+          <li><strong>배포</strong> — Google Play, Firebase Secret Manager</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 회고 ══ -->
+  <div class="section">
+    <div class="section-title">회고</div>
+    <div class="key-box">
+      <div class="kb-label">Key Takeaway</div>
+      <div class="key-grid">
+        <div class="key-item">
+          <div class="ki-title">비개발자도 완주할 수 있는 사이클</div>
+          <div class="ki-desc">기획·디자인·개발·배포 어느 하나도 해본 적 없었지만, AI 에이전트를 오케스트레이션하는 방식으로 전체 사이클을 혼자 완결할 수 있음을 직접 증명.</div>
+        </div>
+        <div class="key-item">
+          <div class="ki-title">명세서가 협업의 품질을 결정</div>
+          <div class="ki-desc">CLAUDE.md · DESIGN.md를 정교하게 쓸수록 에이전트의 결과물 일관성이 올라간다는 것을 체감 — 문서가 곧 팀원과의 커뮤니케이션이었음.</div>
+        </div>
+        <div class="key-item">
+          <div class="ki-title">나만의 에이전트 워크플로우 구축</div>
+          <div class="ki-desc">gstack·superpowers 같은 범용 워크플로우에 더해, 반복 배포 작업을 위한 커스텀 Claude Code 스킬을 직접 설계·제작하며 에이전트 협업 자체를 하나의 역량으로 습득.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <span>김성훈 · 갈피 (Galpi) · Google Play 출시</span>
+    <div class="stack-pills">
+      <span class="pill">Flutter</span>
+      <span class="pill">Firebase</span>
+      <span class="pill">Claude Code</span>
+      <span class="pill">gstack</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRE AI Agent — Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #1a1a2e;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 16mm 14mm 16mm;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1a1a2e;
+    margin-bottom: 18px;
+  }
+  .header-left .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 4px;
+  }
+  .header-left h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: -0.5px;
+  }
+  .header-left h1 span {
+    color: #4361ee;
+  }
+  .header-right {
+    text-align: right;
+    font-size: 11px;
+    color: #6c757d;
+    line-height: 1.7;
+  }
+  .tag-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: #f0f3ff;
+    color: #4361ee;
+    border: 1px solid #c5d0f7;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4361ee;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e8ecff;
+  }
+
+  /* ── PROBLEM / OVERVIEW BOX ── */
+  .highlight-box {
+    background: #f8f9ff;
+    border-left: 3px solid #4361ee;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: #2d3561;
+    line-height: 1.7;
+  }
+  .highlight-box strong {
+    color: #1a1a2e;
+  }
+
+  /* ── KEY POINT CARDS ── */
+  .kp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .kp-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #fff;
+  }
+  .kp-card .kp-icon {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+  .kp-card .kp-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+  }
+  .kp-card .kp-desc {
+    font-size: 11.5px;
+    color: #4a5568;
+    line-height: 1.6;
+  }
+
+  /* ── FLOW ── */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 6px 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: #f0f3ff;
+    border: 1px solid #c5d0f7;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #2d3561;
+    white-space: nowrap;
+  }
+  .flow-arrow {
+    color: #4361ee;
+    font-size: 13px;
+    padding: 0 6px;
+    font-weight: 700;
+  }
+
+  /* ── ARCHITECTURE IMAGE ── */
+  .arch-wrap {
+    text-align: center;
+    margin: 6px 0;
+  }
+  .arch-wrap img {
+    width: 100%;
+    max-width: 168mm;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* ── TECH STACK TABLE ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .tech-item {
+    background: #f8f9ff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+  .tech-item .ti-layer {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4361ee;
+    margin-bottom: 3px;
+  }
+  .tech-item .ti-val {
+    font-size: 11.5px;
+    color: #2d3561;
+    font-weight: 500;
+  }
+
+  /* ── INVESTIGATION PHASES ── */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .phase {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .phase .ph-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #4361ee;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .phase .ph-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 3px;
+  }
+  .phase .ph-desc {
+    font-size: 10px;
+    color: #6c757d;
+    line-height: 1.5;
+  }
+
+  /* ── RESULT / FUTURE ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .result-card {
+    background: #f0f3ff;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .result-card .rc-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4361ee;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .result-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .result-card ul li {
+    font-size: 11.5px;
+    color: #2d3561;
+    padding: 2px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .result-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #4361ee;
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #9ca3af;
+  }
+  .footer .stack-pills {
+    display: flex;
+    gap: 5px;
+  }
+  .pill {
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 3px;
+    padding: 1px 7px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  /* ── PAGE BREAK CONTROL ── */
+  .section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .highlight-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .kp-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .kp-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .arch-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .flow-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .phase {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .phases {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tech-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .tech-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .result-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .two-col {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  @media print {
+    .page { margin: 0; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div class="header-left">
+      <div class="label">Project Portfolio</div>
+      <h1>Event-Driven <span>AI SRE Agent</span></h1>
+      <div class="tag-row">
+        <span class="tag">Autonomous Agent</span>
+        <span class="tag">Root Cause Analysis</span>
+        <span class="tag">AIOps</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="header-right">
+      Kim Seonghun<br>
+      shkim2948@gmail.com<br>
+      2026.05
+    </div>
+  </div>
+
+  <!-- ══ OVERVIEW ══ -->
+  <div class="section">
+    <div class="section-title">Overview</div>
+    <div class="highlight-box">
+      Grafana Alert이 발화되는 순간, <strong>자율적으로 판단하고 도구를 선택해 근본 원인을 찾는 AI SRE 에이전트</strong>입니다.
+      기존 모니터링 스택(Grafana · Prometheus · Loki)에 에이전트 레이어를 추가해
+      운영 알림 발생 후 <strong>수동으로 이루어지던 초기 분석을 자동화</strong>합니다.
+      운영자는 에이전트가 생성한 RCA 리포트를 확인하고 의사결정에만 집중할 수 있습니다.
+    </div>
+  </div>
+
+  <!-- ══ KEY POINTS ══ -->
+  <div class="section">
+    <div class="section-title">핵심 가치</div>
+    <div class="kp-grid">
+      <div class="kp-card">
+        <div class="kp-icon">🤖</div>
+        <div class="kp-title">완전 자율 탐색</div>
+        <div class="kp-desc">
+          사람이 순서를 지시하지 않아도 에이전트 스스로 다음 도구를 판단해 탐색합니다.
+          메트릭, 로그, 코드, 인프라를 증거에 따라 자유롭게 오가며 5 Whys 루프로 증상이 아닌 <strong>근본 원인</strong>까지 파고듭니다.
+        </div>
+      </div>
+      <div class="kp-card">
+        <div class="kp-icon">⚡</div>
+        <div class="kp-title">24/7 자동 초기 대응</div>
+        <div class="kp-desc">
+          Alert 수신 즉시 조사가 시작되며, 운영자가 슬랙·Teams를 확인하는 시간 안에
+          Confluence RCA 리포트와 즉각 조치 항목이 완성됩니다.
+        </div>
+      </div>
+      <div class="kp-card">
+        <div class="kp-icon">🔗</div>
+        <div class="kp-title">기존 스택 무변경 통합</div>
+        <div class="kp-desc">
+          Webhook Contact Point 하나만 추가하면 기존 Grafana · Prometheus · Loki 환경에
+          즉시 연동됩니다. 인프라 변경 없이 에이전트 레이어만 삽입합니다.
+        </div>
+      </div>
+      <div class="kp-card">
+        <div class="kp-icon">📋</div>
+        <div class="kp-title">증거 기반 리포팅</div>
+        <div class="kp-desc">
+          모든 판단에 메트릭 수치 · 로그 스니펫 · 코드 라인 번호를 첨부합니다.
+          추정이 필요한 경우 반드시 <code>[추정]</code> 접두어를 붙여 신뢰도를 명확히 합니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FLOW ══ -->
+  <div class="section">
+    <div class="section-title">동작 흐름</div>
+    <div class="flow-row">
+      <span class="flow-step">Grafana Alert Firing</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Webhook 수신 (202 즉시 응답)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">IncidentContext 파싱</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">SRE Agent (Claude)</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Multi-step Tool Use</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">RCA Report</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Confluence + Teams</span>
+    </div>
+  </div>
+
+  <!-- ══ ARCHITECTURE ══ -->
+  <div class="section">
+    <div class="section-title">시스템 아키텍처</div>
+    <div class="arch-wrap">
+      <img src="images/mermaid-diagram-2026-05-26-204536.png">
+    </div>
+  </div>
+
+  <!-- ══ 7-PHASE INVESTIGATION ══ -->
+  <div class="section">
+    <div class="section-title">자율 조사 커버리지</div>
+    <div class="phases">
+      <div class="phase">
+        <div class="ph-num">Metrics</div>
+        <div class="ph-name">Golden Signal 스캔</div>
+        <div class="ph-desc">Latency · Error Rate · Traffic · Saturation 이상 탐지 및 가설 수립</div>
+      </div>
+      <div class="phase">
+        <div class="ph-num">Logs</div>
+        <div class="ph-name">로그 교차 검증</div>
+        <div class="ph-desc">Loki LogQL로 동일 시간대 에러 로그 · 스택 트레이스 추출</div>
+      </div>
+      <div class="phase">
+        <div class="ph-num">Infra</div>
+        <div class="ph-name">시스템 · 코드 분석</div>
+        <div class="ph-desc">CPU/메모리/디스크 확인 + 인시던트 전 배포 커밋 검토</div>
+      </div>
+      <div class="phase">
+        <div class="ph-num">RCA</div>
+        <div class="ph-name">5 Whys + 보고</div>
+        <div class="ph-desc">가설→검증→반복으로 근본 원인 도달 후 RCA 리포트 생성·전송</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TECH STACK ══ -->
+  <div class="section">
+    <div class="section-title">기술 스택</div>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <div class="ti-layer">AI / Agent</div>
+        <div class="ti-val">Claude Sonnet 4.6 · Anthropic SDK · Agentic Loop</div>
+      </div>
+      <div class="tech-item">
+        <div class="ti-layer">Webhook Server</div>
+        <div class="ti-val">FastAPI · Uvicorn · BackgroundTasks</div>
+      </div>
+      <div class="tech-item">
+        <div class="ti-layer">Observability</div>
+        <div class="ti-val">Prometheus HTTP API · Loki LogQL</div>
+      </div>
+      <div class="tech-item">
+        <div class="ti-layer">Infra / Code</div>
+        <div class="ti-val">Paramiko SSH · subprocess Git CLI</div>
+      </div>
+      <div class="tech-item">
+        <div class="ti-layer">Reporting</div>
+        <div class="ti-val">Confluence (atlassian-python-api) · Teams Webhook</div>
+      </div>
+      <div class="tech-item">
+        <div class="ti-layer">Language / Runtime</div>
+        <div class="ti-val">Python 3.11 · Pydantic · asyncio</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RESULT & FUTURE ══ -->
+  <div class="section">
+    <div class="section-title">성과 및 확장 가능성</div>
+    <div class="two-col">
+      <div class="result-card">
+        <div class="rc-title">달성한 것</div>
+        <ul>
+          <li>Alert 발화 직후 자동으로 초기 분석 시작, 운영자 MTTA 단축</li>
+          <li>증거 기반 RCA 리포트 자동 생성 (Confluence 저장 + Teams 알림)</li>
+          <li>리포트 기반 분석으로 반복 Alert 분석 일관성 확보</li>
+          <li>중복 조사 방지 로직으로 동일 Alert 재발 시 안전하게 재조사</li>
+        </ul>
+      </div>
+      <div class="result-card">
+        <div class="rc-title">확장 방향</div>
+        <ul>
+          <li>PagerDuty · OpsGenie 등 다양한 트리거 소스 연동</li>
+          <li>데이터 도구 추가</li>
+          <li>조사 완료 후 자동 Runbook 실행 (반자동 복구)</li>
+          <li>과거 RCA 학습 기반 Playbook 생성</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <div>Event-Driven AI SRE Agent · Personal Project · 2026</div>
+    <div class="stack-pills">
+      <span class="pill">Python</span>
+      <span class="pill">Claude API</span>
+      <span class="pill">FastAPI</span>
+      <span class="pill">Prometheus</span>
+      <span class="pill">Loki</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

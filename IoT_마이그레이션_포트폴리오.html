@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT 시스템 마이그레이션 프로젝트</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #1a1a2e;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 16mm 14mm 16mm;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1a1a2e;
+    margin-bottom: 18px;
+  }
+  .header .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 4px;
+  }
+  .header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: -0.5px;
+    margin-bottom: 3px;
+  }
+  .header h1 span { color: #4361ee; }
+  .header .subtitle {
+    font-size: 11px;
+    color: #6c757d;
+    margin-bottom: 8px;
+  }
+  .tag-row {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .tag {
+    background: #f0f3ff;
+    color: #4361ee;
+    border: 1px solid #c5d0f7;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 16px; }
+  .section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4361ee;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e8ecff;
+  }
+
+  /* ── OVERVIEW ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .overview-img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    display: block;
+  }
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .info-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #f0f3ff;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .info-table td:first-child {
+    font-weight: 600;
+    color: #4361ee;
+    white-space: nowrap;
+    width: 72px;
+  }
+  .info-table td:last-child { color: #2d3561; }
+  .info-table tr:last-child td { border-bottom: none; }
+
+  .highlight-box {
+    background: #f8f9ff;
+    border-left: 3px solid #4361ee;
+    border-radius: 0 6px 6px 0;
+    padding: 9px 13px;
+    font-size: 11.5px;
+    color: #2d3561;
+    line-height: 1.75;
+    margin-top: 10px;
+  }
+  .highlight-box strong { color: #1a1a2e; }
+
+  .quote-box {
+    background: #f0f3ff;
+    border-left: 3px solid #4361ee;
+    border-radius: 0 6px 6px 0;
+    padding: 8px 13px;
+    font-size: 11.5px;
+    font-style: italic;
+    color: #2d3561;
+    margin: 8px 0;
+  }
+
+  /* ── ARCH IMAGE ── */
+  .arch-img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    display: block;
+    margin: 8px 0;
+  }
+
+  /* ── PROBLEM CARDS ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .problem-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+  }
+  .problem-card .pc-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4361ee;
+    margin-bottom: 3px;
+  }
+  .problem-card .pc-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+  }
+  .problem-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .problem-card ul li {
+    font-size: 10.5px;
+    color: #4a5568;
+    padding: 1.5px 0 1.5px 10px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .problem-card ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: #9ca3af;
+    font-size: 13px;
+    top: 0;
+  }
+
+  /* ── LAYER TABLE ── */
+  .layer-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .layer-table th {
+    background: #f0f3ff;
+    color: #4361ee;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid #c5d0f7;
+  }
+  .layer-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #f0f3ff;
+    vertical-align: top;
+    line-height: 1.5;
+    color: #2d3561;
+  }
+  .layer-table td:first-child {
+    font-weight: 600;
+    color: #1a1a2e;
+    white-space: nowrap;
+    width: 100px;
+  }
+  .layer-table td:nth-child(2) {
+    font-weight: 500;
+    color: #4361ee;
+    width: 140px;
+  }
+  .layer-table tr:last-child td { border-bottom: none; }
+
+  /* ── IMPROVEMENT SECTION ── */
+  .improve-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .improve-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+  }
+  .improve-card .ic-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4361ee;
+    margin-bottom: 3px;
+  }
+  .improve-card .ic-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+  }
+  .improve-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .improve-card ul li {
+    font-size: 10.5px;
+    color: #4a5568;
+    padding: 1.5px 0 1.5px 11px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .improve-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #4361ee;
+    font-size: 9px;
+    top: 3px;
+  }
+
+  /* ── RESULT / COMPARE TABLE ── */
+  .result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .result-table th {
+    background: #f0f3ff;
+    color: #4361ee;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid #c5d0f7;
+  }
+  .result-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #f0f3ff;
+    color: #2d3561;
+    line-height: 1.5;
+  }
+  .result-table td:first-child {
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+  .result-table tr:last-child td { border-bottom: none; }
+  .result-table .after { color: #008800; font-weight: 600; }
+
+  /* ── TWO-COL TABLES ── */
+  .two-tables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .table-wrap { overflow: hidden; border-radius: 8px; border: 1px solid #e2e8f0; }
+  .table-wrap .t-title {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4361ee;
+    padding: 6px 8px;
+    background: #f0f3ff;
+    border-bottom: 1px solid #c5d0f7;
+  }
+
+  /* ── KEY POINT ── */
+  .key-box {
+    background: #1a1a2e;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .key-box .kb-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8899ff;
+    margin-bottom: 5px;
+  }
+  .key-box .kb-quote {
+    font-size: 12px;
+    font-style: italic;
+    color: #e8ecff;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .key-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .key-box ul li {
+    font-size: 11px;
+    color: #c5d0f7;
+    padding: 2px 0 2px 12px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .key-box ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #4361ee;
+    font-size: 10px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #9ca3af;
+  }
+  .stack-pills { display: flex; gap: 5px; }
+  .pill {
+    background: #1a1a2e;
+    color: #fff;
+    border-radius: 3px;
+    padding: 1px 7px;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  /* ── PAGE BREAK CONTROL ── */
+  .section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .problem-card,
+  .improve-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .problem-grid,
+  .improve-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .key-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .table-wrap {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .highlight-box,
+  .quote-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .overview-grid,
+  .two-tables {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .arch-img {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .layer-table tr,
+  .result-table tr,
+  .info-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  @media print {
+    .page { margin: 0; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div class="label">Project Portfolio</div>
+    <h1>IoT 시스템 <span>마이그레이션</span> 프로젝트</h1>
+    <div class="subtitle">from oneM2M 기반 → AWS IoT Core 기반 클라우드 네이티브 아키텍처 전환</div>
+    <div class="tag-row">
+      <span class="tag">AWS IoT Core</span>
+      <span class="tag">Greengrass</span>
+      <span class="tag">SiteWise</span>
+      <span class="tag">TwinMaker</span>
+      <span class="tag">Lambda</span>
+      <span class="tag">MQTT</span>
+      <span class="tag">Terraform</span>
+      <span class="tag">Grafana</span>
+      <span class="tag">React</span>
+    </div>
+  </div>
+
+  <!-- ══ 프로젝트 개요 ══ -->
+  <div class="section">
+    <div class="section-title">프로젝트 개요</div>
+
+    <div class="overview-grid">
+      <img class="overview-img" src="images/iot/image.png" alt="기존 시스템">
+      <img class="overview-img" src="images/iot/image 1.png" alt="개선 시스템">
+    </div>
+    <div class="overview-grid" style="margin-bottom:10px">
+      <img class="overview-img" src="images/iot/image 2.png" alt="아키텍처 비교">
+      <img class="overview-img" src="images/iot/image 3.png" alt="구성도">
+    </div>
+
+    <table class="info-table">
+      <tr>
+        <td>프로젝트명</td>
+        <td>영월 소재 '더한옥 헤리티지' 호텔 IoT 플랫폼 아키텍처 마이그레이션</td>
+      </tr>
+      <tr>
+        <td>기간</td>
+        <td>2024.03 ~ 2025.02</td>
+      </tr>
+      <tr>
+        <td>담당 역할</td>
+        <td>아키텍처 설계 / 백엔드 구축 / AWS 인프라 구성 / DevOps 자동화</td>
+      </tr>
+      <tr>
+        <td>주요 기술</td>
+        <td>AWS IoT Core · Lambda · SiteWise · TwinMaker · API Gateway · DynamoDB · S3 · React · Node.js · Python · MQTT · Terraform · Jenkins</td>
+      </tr>
+    </table>
+
+    <div class="highlight-box">
+      기존 <strong>oneM2M 기반의 단일 서버형 IoT 시스템</strong>을
+      <strong>AWS IoT Core 중심의 클라우드 네이티브 아키텍처</strong>로 전환한 프로젝트입니다.
+      기존 구조의 확장성·안정성·운영 효율 한계를 분석하고, 이벤트 기반 분산 아키텍처로 재설계하여 전면 개선하였습니다.
+    </div>
+  </div>
+
+  <!-- ══ 기존 아키텍처 문제점 ══ -->
+  <div class="section">
+    <div class="section-title">기존 아키텍처 문제점</div>
+
+    <img class="arch-img" src="images/iot/image 4.png" alt="기존 아키텍처">
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="pc-num">Issue 01</div>
+        <div class="pc-title">확장성 부족</div>
+        <ul>
+          <li>빌딩별 어댑터가 서버에 직접 연결 — 디바이스 추가 시 서버 수정 필수</li>
+          <li>트래픽 증가 시 컨테이너 단위 수동 스케일링 필요</li>
+        </ul>
+      </div>
+      <div class="problem-card">
+        <div class="pc-num">Issue 02</div>
+        <div class="pc-title">프로토콜 관리 복잡성</div>
+        <ul>
+          <li>HA · KSP 등 프로토콜별 커스텀 처리 로직 혼재 — 유지보수 어려움</li>
+          <li>데이터 구조 불일치로 상위 서비스 통합 비효율</li>
+        </ul>
+      </div>
+      <div class="problem-card">
+        <div class="pc-num">Issue 03</div>
+        <div class="pc-title">장애 대응 및 모니터링 미흡</div>
+        <ul>
+          <li>어댑터 ↔ Core 간 장애 발생 시 중간 상태 모니터링 부재</li>
+          <li>로그·상태 데이터가 단일 SQL DB에 혼합 저장 — 분석 어려움</li>
+        </ul>
+      </div>
+      <div class="problem-card">
+        <div class="pc-num">Issue 04</div>
+        <div class="pc-title">배포 자동화 부재</div>
+        <ul>
+          <li>서버별 Docker Compose 수동 배포</li>
+          <li>CI/CD · IaC 미도입으로 환경 간 불일치 빈번</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 개선된 아키텍처 ══ -->
+  <div class="section">
+    <div class="section-title">개선된 AWS IoT Core 기반 아키텍처</div>
+
+    <img class="arch-img" src="images/iot/image 5.png" alt="개선된 아키텍처">
+
+    <div class="quote-box">"서버 중심의 제어"에서 "이벤트 기반 자동화·분산 처리"로 전환</div>
+
+    <table class="layer-table">
+      <thead>
+        <tr>
+          <th>계층</th>
+          <th>구성 요소</th>
+          <th>역할</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Edge Layer</td>
+          <td>AWS IoT Greengrass</td>
+          <td>로컬 디바이스 제어, 오프라인 처리, Third-Party 디바이스 컨테이너 연동</td>
+        </tr>
+        <tr>
+          <td>IoT Layer</td>
+          <td>AWS IoT Core</td>
+          <td>디바이스 ↔ 클라우드 양방향 MQTT 통신 및 Shadow 동기화</td>
+        </tr>
+        <tr>
+          <td>Compute Layer</td>
+          <td>AWS Lambda</td>
+          <td>이벤트 기반 제어 로직 및 데이터 파이프라인 처리</td>
+        </tr>
+        <tr>
+          <td>Data Layer</td>
+          <td>SiteWise · TwinMaker · DynamoDB</td>
+          <td>설비 상태 계층 구조 수집, 디지털 트윈 시각화</td>
+        </tr>
+        <tr>
+          <td>API Layer</td>
+          <td>Lambda · API Gateway · Cognito</td>
+          <td>인증·인가 처리 및 REST API 제공</td>
+        </tr>
+        <tr>
+          <td>Automation Layer</td>
+          <td>EventBridge · Lambda</td>
+          <td>스케줄·조건 기반 자동 제어 (온도, 조명, 시간대 등)</td>
+        </tr>
+        <tr>
+          <td>DevOps Layer</td>
+          <td>Jenkins · Terraform · CloudWatch</td>
+          <td>자동 배포, IaC 기반 인프라 관리, 로깅·알람</td>
+        </tr>
+        <tr>
+          <td>Monitoring Layer</td>
+          <td>Grafana · Prometheus · Loki · Alloy</td>
+          <td>Edge 서버 메트릭 및 컨테이너 상태 모니터링</td>
+        </tr>
+        <tr>
+          <td>Presentation Layer</td>
+          <td>React</td>
+          <td>사용자 제어 포탈, 대시보드 시각화</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ 주요 개선 효과 ══ -->
+  <div class="section">
+    <div class="section-title">주요 개선 효과</div>
+    <div class="improve-grid">
+      <div class="improve-card">
+        <div class="ic-label">Scalability</div>
+        <div class="ic-title">확장성</div>
+        <ul>
+          <li>IoT Topic 규칙 기반 프로토콜 분리 — 유연한 디바이스 추가</li>
+          <li>Lambda 자동 프로비저닝 — 서버 코드 수정 없이 신규 디바이스 등록</li>
+          <li>빌딩 단위 Greengrass 배포 — 분산 제어 및 로컬 처리 구조 확보</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">Data Structuring</div>
+        <div class="ic-title">체계성 · 디지털 트윈</div>
+        <ul>
+          <li>SiteWise Asset Hierarchy로 분산 자산 계층 구조화 및 체계적 수집</li>
+          <li>TwinMaker로 실제 설비를 가상 공간에 매핑 — 직관적 디지털 트윈 구현</li>
+          <li>비정형 IoT 데이터를 자산 단위로 구조화 — 예측 유지보수(PdM) 파이프라인 준비</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">Reliability</div>
+        <div class="ic-title">안정성</div>
+        <ul>
+          <li>IoT Shadow로 디바이스 상태 실시간 동기화 및 이중화 대응</li>
+          <li>장애 감지 시 EventBridge → SNS 자동 알림 — 운영자 즉시 통보</li>
+          <li>CloudWatch Logs + Alarm으로 시스템 전반 모니터링 가시성 확보</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">Latency</div>
+        <div class="ic-title">실시간성</div>
+        <ul>
+          <li>HTTP Polling → MQTT Pub/Sub 이벤트 기반 구조로 전환</li>
+          <li>평균 응답 지연 <strong>2.5초 → 0.3초</strong> — 약 88% 단축</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">Automation</div>
+        <div class="ic-title">자동화</div>
+        <ul>
+          <li>Lambda Rule Engine — 온도·시간대 복합 조건 기반 자동 기기 제어</li>
+          <li>EventBridge Scheduler — 정기 배치 및 반복 태스크 자동화</li>
+          <li>Web 인터페이스 연동 — 관리자가 직접 시나리오 설정 가능</li>
+        </ul>
+      </div>
+      <div class="improve-card">
+        <div class="ic-label">Observability</div>
+        <div class="ic-title">운영 효율성</div>
+        <ul>
+          <li>On-Premise 시스템 상태를 클라우드 기반 로그 수집 엔진으로 중앙집중화</li>
+          <li>CPU · Memory · Traffic 임계치 알람 — 장애 발생 전 선제적 대응 체계 확보</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 성과 요약 & 아키텍처 비교 ══ -->
+  <div class="section">
+    <div class="section-title">성과 요약 & 아키텍처 비교</div>
+    <div class="two-tables">
+      <div class="table-wrap">
+        <div class="t-title">성과 요약</div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>지표</th>
+              <th>개선 전</th>
+              <th>개선 후</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>시스템 확장성</td>
+              <td>수동 Adapter 추가</td>
+              <td class="after">Lambda Rule 기반 확장</td>
+            </tr>
+            <tr>
+              <td>평균 응답 속도</td>
+              <td>약 2.5초</td>
+              <td class="after">약 0.3초 (-88%)</td>
+            </tr>
+            <tr>
+              <td>장애 대응</td>
+              <td>수동 점검</td>
+              <td class="after">Grafana 알림 자동화</td>
+            </tr>
+            <tr>
+              <td>운영 비용</td>
+              <td>고정 리소스 유지</td>
+              <td class="after">서버리스 구조 약 35% 절감</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <div class="t-title">아키텍처 비교</div>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>기존 (oneM2M)</th>
+              <th>개선 (AWS IoT Core)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>통신 구조</td>
+              <td>HTTP 단방향</td>
+              <td class="after">MQTT 양방향</td>
+            </tr>
+            <tr>
+              <td>제어 방식</td>
+              <td>중앙 집중형</td>
+              <td class="after">분산 + 이벤트 기반</td>
+            </tr>
+            <tr>
+              <td>데이터 관리</td>
+              <td>단일 SQL DB</td>
+              <td class="after">SiteWise + DynamoDB</td>
+            </tr>
+            <tr>
+              <td>자동화</td>
+              <td>수동 Script</td>
+              <td class="after">Lambda + EventBridge</td>
+            </tr>
+            <tr>
+              <td>확장성</td>
+              <td>낮음 (Adapter 종속)</td>
+              <td class="after">높음 (Topic 기반)</td>
+            </tr>
+            <tr>
+              <td>운영 가시성</td>
+              <td>로그 미통합</td>
+              <td class="after">CloudWatch 통합</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 핵심 포인트 ══ -->
+  <div class="section">
+    <div class="section-title">핵심 포인트</div>
+    <div class="key-box">
+      <div class="kb-label">Key Takeaway</div>
+      <div class="kb-quote">"서버가 모든 것을 제어하는 구조에서, 이벤트가 스스로 시스템을 움직이는 구조로."</div>
+      <ul>
+        <li>AWS 기반 서버리스·이벤트 중심 IoT 플랫폼 구축으로 운영 복잡도 대폭 감소</li>
+        <li>확장성과 신뢰성을 동시에 확보 — 신규 디바이스 추가 시 코드 수정 불필요</li>
+        <li>SiteWise · TwinMaker · Grafana 조합으로 운영 가시성과 디지털 트윈 환경 동시 달성</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <span>김성훈 · IoT 마이그레이션 프로젝트 · 2026.06</span>
+    <div class="stack-pills">
+      <span class="pill">AWS IoT</span>
+      <span class="pill">MQTT</span>
+      <span class="pill">Terraform</span>
+      <span class="pill">Grafana</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
